@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ========== TAMBAHAN UNTUK RESPONSIVITAS ========== */
+
+/* 1. Breakpoint xs (extra small) untuk HP kecil */
+@custom-variant xs (@media (min-width: 480px));
+
+/* Atau jika @custom-variant tidak didukung, gunakan cara manual: */
+@media (min-width: 480px) {
+  .xs\:hidden {
+    display: none !important;
+  }
+  .xs\:block {
+    display: block !important;
+  }
+  .xs\:inline {
+    display: inline !important;
+  }
+  .xs\:flex {
+    display: flex !important;
+  }
+}
+
+/* 2. Ukuran font dasar responsif */
+html {
+  font-size: 16px;
+}
+
+/* HP kecil */
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+/* HP sedang */
+@media (min-width: 481px) and (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* 3. Mencegah overflow pada mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+/* 4. Image responsif */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 5. Scroll halus */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 6. Touch scrolling yang lebih baik di mobile */
+.react-flow {
+  touch-action: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* 7. Perbaikan untuk ReactFlow di mobile */
+.react-flow__viewport {
+  touch-action: none !important;
+}
+
+.react-flow__pane {
+  touch-action: none !important;
+  cursor: grab;
+}
+
+.react-flow__pane:active {
+  cursor: grabbing;
+}
+
+/* 8. Panel responsif untuk ReactFlow */
+.react-flow__panel {
+  pointer-events: none;
+}
+
+.react-flow__panel > * {
+  pointer-events: auto;
+}
+
+/* 9. Ukuran node otomatis menyesuaikan di mobile */
+@media (max-width: 640px) {
+  .react-flow__node {
+    transform: scale(0.8);
+    transform-origin: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .react-flow__node {
+    transform: scale(0.6);
+    transform-origin: center;
+  }
+}
+
+/* 10. Controls lebih kecil di mobile */
+@media (max-width: 640px) {
+  .react-flow__controls {
+    transform: scale(0.8);
+    transform-origin: bottom right;
+  }
+  
+  .react-flow__controls button {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 6px !important;
+  }
+}
+
+/* 11. Background pattern lebih jarang di mobile */
+@media (max-width: 640px) {
+  .react-flow__background {
+    background-size: 15px 15px !important;
+  }
+}
+
+/* 12. Perbaikan untuk modal/tooltip di mobile */
+@media (max-width: 640px) {
+  .react-flow__node-tooltip {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+    max-width: 200px !important;
+  }
+}
+
+/* 13. Smooth transition untuk semua perubahan ukuran */
+.react-flow__node,
+.react-flow__controls,
+.react-flow__panel {
+  transition: all 0.2s ease-in-out;
+}
+
+/* 14. Dark mode support untuk ReactFlow */
+@media (prefers-color-scheme: dark) {
+  .react-flow__node {
+    background: #1a1a1a !important;
+    color: #e0e0e0 !important;
+    border-color: #333 !important;
+  }
+  
+  .react-flow__controls {
+    background: #1a1a1a !important;
+    border-color: #333 !important;
+  }
+  
+  .react-flow__controls button {
+    background: #2a2a2a !important;
+    border-color: #444 !important;
+    color: #e0e0e0 !important;
+  }
+  
+  .react-flow__controls button:hover {
+    background: #3a3a3a !important;
+  }
+}
